@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light;
+  --paper: #fbf7ef;
+  --ink: #193931;
+  --muted: #4e6159;
+  --line: #c8cec1;
+  --wash: #eaece0;
+  --orange: #ffab72;
+  --white: #fff9ef;
+  --display: Georgia, Cambria, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 67rem); margin-inline: auto; padding-block: clamp(1rem, 5vw, 4rem); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  background: var(--ink);
+  color: var(--white);
+  min-height: 15rem;
+  padding: clamp(1.25rem, 6vw, 4.25rem);
+}
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(35%, 21rem);
+  background: repeating-linear-gradient(137deg, transparent 0 14px, #e09a6d 14px 15px, transparent 15px 29px);
+  opacity: .55;
+  mask-image: linear-gradient(90deg, transparent, #000 80%);
+  pointer-events: none;
+  content: "";
+}
+h1 { font-size: clamp(2.65rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.06em; }
+h1 em { display: block; color: var(--orange); }
+.hero p { margin-top: 1rem; max-width: 29ch; color: var(--white); }
+
+.catalog {
+  --catalog-surface: #f1f1e6;
+  --accent-ink: #8e422a;
+  margin-top: clamp(1.75rem, 5vw, 3.75rem);
+  padding: clamp(1.15rem, 4.5vw, 3.25rem);
+  border: 1px solid var(--line);
+  background: var(--catalog-surface);
+}
+
+.catalog-head {
+  padding-bottom: clamp(1.25rem, 3.5vw, 2.2rem);
+  border-bottom: 2px solid var(--ink);
+}
+
+.catalog-head h2 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.category-group { padding-block: 1.25rem; }
+.category-group + .category-group { border-top: 1px solid var(--line); }
+.category-group:last-child { padding-bottom: 0; }
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--accent-ink);
+  font: 750 .77rem/1.4 system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.category::before {
+  width: .65rem;
+  height: .65rem;
+  flex: none;
+  border-radius: 50% 50% 0 50%;
+  background: currentColor;
+  content: "";
+}
+
+.products {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product {
+  display: grid;
+  align-items: center;
+  gap: .75rem;
+  padding-block: .95rem;
+}
+
+.product + .product { border-top: 1px solid var(--line); }
+.product:last-child { padding-bottom: 0; }
+
+.product h4 {
+  margin: 0;
+  font: 400 clamp(1.45rem, 3vw, 2rem)/1.12 var(--display);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: .45rem; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .4rem .7rem;
+  border: 1px solid #a7b5a5;
+  border-radius: .3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.links a small { display: block; font-size: .75rem; font-weight: 500; }
+.links a:hover, .links a:focus-visible { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.links a .arrow { transition: transform 150ms ease; }
+.links a:hover .arrow { transform: translate(2px, -2px); }
+
+@media (min-width: 48rem) {
+  .hero { min-height: 19rem; }
+  h1 em { display: inline; }
+  .category-group {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr);
+    align-items: start;
+    gap: 1.4rem;
+  }
+  .product:first-child { padding-top: 0; }
+}
+
+@media (min-width: 60rem) {
+  .product { grid-template-columns: minmax(0, 1fr) auto; }
+  .links { justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a, .links a .arrow { transition: none; }
+  .links a:hover .arrow { transform: none; }
+}
